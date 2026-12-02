@@ -1,4 +1,4 @@
-package com.github.kiefferjo73;
+package com.github.kiefferjo73.jobtracker;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
