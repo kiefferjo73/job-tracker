@@ -12,7 +12,7 @@ DROP TABLE IF EXISTS resume;
 create table job_application (
     id integer generated always as identity primary key,
     fk_company integer not null,
-    fk_job_position integer,
+    fk_job_position integer not null,
 	fk_job_location integer not null,
 	fk_work_arrangement integer,
 	fk_employment_type integer,
@@ -131,3 +131,9 @@ alter table job_application_notes
 add constraint fk_job_application_notes_job_application
 foreign key (fk_job_application)
 references job_application(id);
+
+GRANT SELECT, INSERT, UPDATE, DELETE
+ON ALL TABLES IN SCHEMA public TO kiefferjo;
+
+GRANT USAGE, SELECT
+ON ALL SEQUENCES IN SCHEMA public TO kiefferjo;
