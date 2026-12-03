@@ -18,7 +18,7 @@ public class JobLocationController {
 		this.jobLocationService = jobLocationService;
 	}
 	
-	@GetMapping("/api/jobLocations")
+	@GetMapping("/api/job-locations")
 	public List<JobLocation> getAllobLocations() {
 		return jobLocationService.getAllJobLocations();
 	}

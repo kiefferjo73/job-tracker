@@ -1,4 +1,4 @@
-package com.github.kiefferjo73;
+package com.github.kiefferjo73.jobtracker;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

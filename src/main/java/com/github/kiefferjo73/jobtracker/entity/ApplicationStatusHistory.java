@@ -7,6 +7,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 
@@ -20,43 +22,50 @@ public class ApplicationStatusHistory {
 	
 	@Column(name = "id", nullable = false)	
 	private Integer id;
-
-	@Column(name = "fk_job_application", nullable = false)	
-	private Integer fkJobApplication;
 	
-	@Column(name = "fk_application_status", nullable = false)	
-	private Integer fkApplicationStatus;
+	@ManyToOne(optional = false)
+	@JoinColumn(name = "fk_job_application", nullable = false)
+	private JobApplication jobApplication;
+	
+	@ManyToOne(optional = false)
+	@JoinColumn(name = "fk_application_Status", nullable = false)
+	private ApplicationStatus applicationStatus;
 	
 	@Column(name = "status_date", nullable = false)	
 	private LocalDateTime statusDate;
 
 	
-	public ApplicationStatusHistory(Integer fkJobApplication, Integer fkApplicationStatus, LocalDateTime statusDate) {
+	public ApplicationStatusHistory(JobApplication jobApplication, ApplicationStatus applicationStatus, LocalDateTime statusDate) {
 		super();
-		this.fkJobApplication = fkJobApplication;
-		this.fkApplicationStatus = fkApplicationStatus;
+		this.jobApplication = jobApplication;
+		this.applicationStatus = applicationStatus;
 		this.statusDate = statusDate;
 	}
 
 	
-	public Integer getFkJobApplication() {
-		return fkJobApplication;
+
+	public JobApplication getJobApplication() {
+		return jobApplication;
 	}
 
 
-	public void setFkJobApplication(Integer fkJobApplication) {
-		this.fkJobApplication = fkJobApplication;
+
+	public void setJobApplication(JobApplication jobApplication) {
+		this.jobApplication = jobApplication;
 	}
 
 
-	public Integer getFkApplicationStatus() {
-		return fkApplicationStatus;
+
+	public ApplicationStatus getApplicationStatus() {
+		return applicationStatus;
 	}
 
 
-	public void setFkApplicationStatus(Integer fkApplicationStatus) {
-		this.fkApplicationStatus = fkApplicationStatus;
+
+	public void setApplicationStatus(ApplicationStatus applicationStatus) {
+		this.applicationStatus = applicationStatus;
 	}
+
 
 
 	public LocalDateTime getStatusDate() {

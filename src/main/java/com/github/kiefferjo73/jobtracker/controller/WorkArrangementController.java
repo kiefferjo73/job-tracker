@@ -18,7 +18,7 @@ public class WorkArrangementController {
 		this.workArrangementService = workArrangementService;
 	}
 	
-	@GetMapping("/api/workArrangements")
+	@GetMapping("/api/work-arrangements")
 	public List<WorkArrangement> getAllWorkArrangements() {
 		return workArrangementService.getAllWorkArrangements();
 	}

@@ -18,7 +18,7 @@ public class ApplicationStatusController {
 		this.applicationStatusService = applicationStatusService;
 	}
 	
-	@GetMapping("/api/applicationStatuses")
+	@GetMapping("/api/application-statuses")
 	public List<ApplicationStatus> getAllApplicationStatuses() {
 		return applicationStatusService.getAllApplicationStatuses();
 	}

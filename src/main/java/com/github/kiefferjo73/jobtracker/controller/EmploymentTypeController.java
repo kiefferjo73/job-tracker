@@ -18,7 +18,7 @@ public class EmploymentTypeController {
 		this.employmentTypeService = employmentTypeService;
 	}
 	
-	@GetMapping("/api/employmentTypes")
+	@GetMapping("/api/employment-types")
 	public List<EmploymentType> getAllEmploymentTypes() {
 		return employmentTypeService.getAllEmploymentTypes();
 	}

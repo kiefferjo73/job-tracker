@@ -7,6 +7,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 
@@ -21,23 +23,29 @@ public class JobApplication {
 	@Column(name = "id", nullable = false, unique = true)
 	private Integer id;
 
-	@Column(name = "fk_company", nullable = false)
-	private Integer fkCompany;
+	@ManyToOne(optional = false)
+	@JoinColumn(name = "fk_company", nullable = false)
+	private Company company;
 
-	@Column(name = "fk_job_position", nullable = false)
-	private Integer fkJobPosition;
+	@ManyToOne(optional = false)
+	@JoinColumn(name = "fk_job_position", nullable = false)
+	private JobPosition jobPosition;
 
-	@Column(name = "fk_job_location", nullable = false)
-	private Integer fkJobLocation;
+	@ManyToOne(optional = false)
+	@JoinColumn(name = "fk_job_location", nullable = false)
+	private JobLocation jobLocation;
 
-	@Column(name = "fk_work_arrangement")
-	private Integer fkWorkArrangement;
+	@ManyToOne
+	@JoinColumn(name = "fk_work_arrangement")
+	private WorkArrangement workArrangement;
 
-	@Column(name = "fk_employment_type")
-	private Integer fkEmploymentType;
+	@ManyToOne
+	@JoinColumn(name = "fk_employment_type")
+	private EmploymentType employmentType;
 
-	@Column(name = "fk_resume")
-	private Integer fkResume;
+	@ManyToOne
+	@JoinColumn(name = "fk_resume")
+	private Resume resume;
 
 	@Column(name = "advertised_min_pay")
 	private Integer advertisedMinPay;
@@ -58,20 +66,108 @@ public class JobApplication {
 		super();
 	}
 
-	public JobApplication(Integer fkCompany, Integer fkJobPosition, Integer fkJobLocation, Integer fkWorkArrangement,
-			Integer fkEmploymentType, Integer fkResume, Integer advertisedMinPay, Integer advertisedMaxPay,
+	public JobApplication(Company company, JobPosition jobPosition, JobLocation jobLocation, WorkArrangement workArrangement,
+			EmploymentType employmentType, Resume resume, Integer advertisedMinPay, Integer advertisedMaxPay,
 			LocalDateTime advertisedDate, String url, String description) {
 		super();
-		this.fkCompany = fkCompany;
-		this.fkJobPosition = fkJobPosition;
-		this.fkJobLocation = fkJobLocation;
-		this.fkWorkArrangement = fkWorkArrangement;
-		this.fkEmploymentType = fkEmploymentType;
-		this.fkResume = fkResume;
+		this.company = company;
+		this.jobPosition = jobPosition;
+		this.jobLocation = jobLocation;
+		this.workArrangement = workArrangement;
+		this.employmentType = employmentType;
+		this.resume = resume;
 		this.advertisedMinPay = advertisedMinPay;
 		this.advertisedMaxPay = advertisedMaxPay;
 		this.advertisedDate = advertisedDate;
 		this.url = url;
+		this.description = description;
+	}
+
+	public Company getCompany() {
+		return company;
+	}
+
+	public void setCompany(Company company) {
+		this.company = company;
+	}
+
+	public JobPosition getJobPosition() {
+		return jobPosition;
+	}
+
+	public void setJobPosition(JobPosition jobPosition) {
+		this.jobPosition = jobPosition;
+	}
+
+	public JobLocation getJobLocation() {
+		return jobLocation;
+	}
+
+	public void setJobLocation(JobLocation jobLocation) {
+		this.jobLocation = jobLocation;
+	}
+
+	public WorkArrangement getWorkArrangement() {
+		return workArrangement;
+	}
+
+	public void setWorkArrangement(WorkArrangement workArrangement) {
+		this.workArrangement = workArrangement;
+	}
+
+	public EmploymentType getEmploymentType() {
+		return employmentType;
+	}
+
+	public void setEmploymentType(EmploymentType employmentType) {
+		this.employmentType = employmentType;
+	}
+
+	public Resume getResume() {
+		return resume;
+	}
+
+	public void setResume(Resume resume) {
+		this.resume = resume;
+	}
+
+	public Integer getAdvertisedMinPay() {
+		return advertisedMinPay;
+	}
+
+	public void setAdvertisedMinPay(Integer advertisedMinPay) {
+		this.advertisedMinPay = advertisedMinPay;
+	}
+
+	public Integer getAdvertisedMaxPay() {
+		return advertisedMaxPay;
+	}
+
+	public void setAdvertisedMaxPay(Integer advertisedMaxPay) {
+		this.advertisedMaxPay = advertisedMaxPay;
+	}
+
+	public LocalDateTime getAdvertisedDate() {
+		return advertisedDate;
+	}
+
+	public void setAdvertisedDate(LocalDateTime advertisedDate) {
+		this.advertisedDate = advertisedDate;
+	}
+
+	public String getUrl() {
+		return url;
+	}
+
+	public void setUrl(String url) {
+		this.url = url;
+	}
+
+	public String getDescription() {
+		return description;
+	}
+
+	public void setDescription(String description) {
 		this.description = description;
 	}
 
