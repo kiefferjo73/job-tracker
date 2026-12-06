@@ -2,13 +2,17 @@ package com.github.kiefferjo73.jobtracker.controller;
 
 import java.util.List;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.github.kiefferjo73.jobtracker.entity.Company;
 import com.github.kiefferjo73.jobtracker.service.CompanyService;
 
 @RestController
+@RequestMapping("/api/companies")
 public class CompanyController {
 	
 	private final CompanyService companyService;
@@ -18,9 +22,16 @@ public class CompanyController {
 		this.companyService = companyService;
 	}
 	
-	@GetMapping("/api/companies")
+	@GetMapping
 	public List<Company> getAllCompanies() {
 		return companyService.getAllCompanies();
 	}
 
+	
+	@GetMapping("/{id}")
+	public ResponseEntity<Company> getCompanyById(@PathVariable Integer id) {
+	    return companyService.getCompanyById(id)
+	        .map(ResponseEntity::ok)
+	        .orElseGet(() -> ResponseEntity.notFound().build());
+	}
 }

@@ -2,13 +2,17 @@ package com.github.kiefferjo73.jobtracker.controller;
 
 import java.util.List;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.github.kiefferjo73.jobtracker.entity.JobPosition;
 import com.github.kiefferjo73.jobtracker.service.JobPositionService;
 
 @RestController
+@RequestMapping("/api/job-positions")
 public class JobPositionController {
 	
 	private final JobPositionService jobPositionService;
@@ -18,9 +22,15 @@ public class JobPositionController {
 		this.jobPositionService = jobPositionService;
 	}
 	
-	@GetMapping("/api/job-positions")
+	@GetMapping
 	public List<JobPosition> getAllJobPositions() {
 		return jobPositionService.getAllJobPositions();
 	}
 
+	@GetMapping("/{id}")
+	public ResponseEntity<JobPosition> getJobPositionNotesById(@PathVariable Integer id) {
+	    return jobPositionService.getJobPositionById(id)
+	        .map(ResponseEntity::ok)
+	        .orElseGet(() -> ResponseEntity.notFound().build());
+	}
 }

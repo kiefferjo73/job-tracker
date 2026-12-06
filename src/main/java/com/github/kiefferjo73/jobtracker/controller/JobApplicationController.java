@@ -2,13 +2,18 @@ package com.github.kiefferjo73.jobtracker.controller;
 
 import java.util.List;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.github.kiefferjo73.jobtracker.entity.EmploymentType;
 import com.github.kiefferjo73.jobtracker.entity.JobApplication;
 import com.github.kiefferjo73.jobtracker.service.JobApplicationService;
 
 @RestController
+@RequestMapping("/api/job-applications")
 public class JobApplicationController {
 	
 	private final JobApplicationService jobApplicationService;
@@ -18,9 +23,16 @@ public class JobApplicationController {
 		this.jobApplicationService = jobApplicationService;
 	}
 	
-	@GetMapping("/api/job-applications")
+	@GetMapping
 	public List<JobApplication> getAllobApplications() {
 		return jobApplicationService.getAllJobApplications();
 	}
-
+	
+	@GetMapping("/{id}")
+	public ResponseEntity<JobApplication> getJobApplicationById(@PathVariable Integer id) {
+	    return jobApplicationService.getJobApplicationById(id)
+	        .map(ResponseEntity::ok)
+	        .orElseGet(() -> ResponseEntity.notFound().build());
+	}
 }
+

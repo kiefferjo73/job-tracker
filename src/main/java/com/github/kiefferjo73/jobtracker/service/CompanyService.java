@@ -1,6 +1,7 @@
 package com.github.kiefferjo73.jobtracker.service;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
@@ -22,5 +23,10 @@ public class CompanyService {
 	public List<Company> getAllCompanies(){
 		return companyRepository.findAll();
 	}
+	
+	public Optional<Company> getCompanyById(Integer id){
+		return companyRepository.findById(id);
+	}
+	
 	
 }

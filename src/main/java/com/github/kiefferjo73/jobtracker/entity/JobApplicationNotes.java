@@ -7,6 +7,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 
@@ -21,11 +23,13 @@ public class JobApplicationNotes {
 	@Column(name = "id", nullable = false)	
 	private Integer id;
 
-	@Column(name = "fk_job_application", nullable = false)	
-	private Integer fkJobApplication;
-	
-	@Column(name = "fk_application_status_history")	
-	private Integer fkApplicationStatusHistory;
+	@ManyToOne(optional = false)
+	@JoinColumn(name = "fk_job_application", nullable = false)
+	private JobApplication jobApplication;
+
+	@ManyToOne
+	@JoinColumn(name = "fk_application_status_history")
+	private ApplicationStatusHistory applicationStatusHistory;
 	
 	@Column(name = "note_date", nullable = false)	
 	private LocalDateTime noteDate;
@@ -37,29 +41,29 @@ public class JobApplicationNotes {
 		super();
 	}
 	
-	public JobApplicationNotes(Integer fkJobApplication, Integer fkApplicationStatusHistory, LocalDateTime noteDate,
+	public JobApplicationNotes(JobApplication jobApplication, ApplicationStatusHistory applicationStatusHistory, LocalDateTime noteDate,
 			String note) {
 		super();
-		this.fkJobApplication = fkJobApplication;
-		this.fkApplicationStatusHistory = fkApplicationStatusHistory;
+		this.jobApplication = jobApplication;
+		this.applicationStatusHistory = applicationStatusHistory;
 		this.noteDate = noteDate;
 		this.note = note;
 	}
 
-	public Integer getFkJobApplication() {
-		return fkJobApplication;
+	public JobApplication getJobApplication() {
+		return jobApplication;
 	}
 
-	public void setFkJobApplication(Integer fkJobApplication) {
-		this.fkJobApplication = fkJobApplication;
+	public void setJobApplication(JobApplication jobApplication) {
+		this.jobApplication = jobApplication;
 	}
 
-	public Integer getFkApplicationStatusHistory() {
-		return fkApplicationStatusHistory;
+	public ApplicationStatusHistory getApplicationStatusHistory() {
+		return applicationStatusHistory;
 	}
 
-	public void setFkApplicationStatusHistory(Integer fkApplicationStatusHistory) {
-		this.fkApplicationStatusHistory = fkApplicationStatusHistory;
+	public void setApplicationStatusHistory(ApplicationStatusHistory applicationStatusHistory) {
+		this.applicationStatusHistory = applicationStatusHistory;
 	}
 
 	public LocalDateTime getNoteDate() {

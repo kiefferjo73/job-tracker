@@ -1,6 +1,7 @@
 package com.github.kiefferjo73.jobtracker.service;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
@@ -22,5 +23,10 @@ public class ApplicationStatusHistoryService {
 	public List<ApplicationStatusHistory> getAllApplicationStatusHistories(){
 		return applicationStatusHistoryRepository.findAll();
 	}
+	
+	public Optional<ApplicationStatusHistory> getApplicationStatusHistoryById(Integer id){
+		return applicationStatusHistoryRepository.findById(id);
+	}
+	
 	
 }

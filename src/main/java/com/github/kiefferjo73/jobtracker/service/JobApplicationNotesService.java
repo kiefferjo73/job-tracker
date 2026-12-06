@@ -1,6 +1,7 @@
 package com.github.kiefferjo73.jobtracker.service;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
@@ -21,6 +22,10 @@ public class JobApplicationNotesService {
 	
 	public List<JobApplicationNotes> getAllJobApplicationNotes(){
 		return jobApplicationNotesRepository.findAll();
+	}
+	
+	public Optional<JobApplicationNotes> getJobApplicationNotesById(Integer id){
+		return jobApplicationNotesRepository.findById(id);
 	}
 	
 }

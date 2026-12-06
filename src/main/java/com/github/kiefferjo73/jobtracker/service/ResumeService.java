@@ -1,6 +1,7 @@
 package com.github.kiefferjo73.jobtracker.service;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
@@ -21,6 +22,10 @@ public class ResumeService {
 	
 	public List<Resume> getAllResumes(){
 		return resumeRepository.findAll();
+	}
+	
+	public Optional<Resume> getResumeById(Integer id){
+		return resumeRepository.findById(id);
 	}
 	
 }

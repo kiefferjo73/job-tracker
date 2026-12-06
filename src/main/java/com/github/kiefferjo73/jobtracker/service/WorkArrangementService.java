@@ -1,6 +1,7 @@
 package com.github.kiefferjo73.jobtracker.service;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
@@ -23,4 +24,7 @@ public class WorkArrangementService {
 		return workArrangementRepository.findAll();
 	}
 	
+	public Optional<WorkArrangement> getWorkArrangementById(Integer id){
+		return workArrangementRepository.findById(id);
+	}
 }
