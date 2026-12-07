@@ -27,4 +27,8 @@ public class JobApplicationService {
 	public Optional<JobApplication> getJobApplicationById(Integer id){
 		return jobApplicationRepository.findById(id);
 	}
+	
+	public JobApplication saveJobApplication(JobApplication jobApplication) {
+	    return jobApplicationRepository.save(jobApplication);
+	}
 }

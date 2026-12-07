@@ -28,4 +28,8 @@ public class ResumeService {
 		return resumeRepository.findById(id);
 	}
 	
+	public Resume saveResume(Resume resume) {
+	    return resumeRepository.save(resume);
+	}
+	
 }

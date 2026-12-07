@@ -27,4 +27,8 @@ public class EmploymentTypeService {
 	public Optional<EmploymentType> getEmploymentTypeById(Integer id){
 		return employmentTypeRepository.findById(id);
 	}
+	
+	public EmploymentType saveEmploymentType(EmploymentType employmentType) {
+	    return employmentTypeRepository.save(employmentType);
+	}
 }

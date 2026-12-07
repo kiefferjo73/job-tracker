@@ -27,4 +27,8 @@ public class ApplicationStatusService {
 	public Optional<ApplicationStatus> getApplicationStatusById(Integer id){
 		return applicationStatusRepository.findById(id);
 	}
+	
+	public ApplicationStatus saveApplicationStatus(ApplicationStatus applicationStatus) {
+	    return applicationStatusRepository.save(applicationStatus);
+	}
 }

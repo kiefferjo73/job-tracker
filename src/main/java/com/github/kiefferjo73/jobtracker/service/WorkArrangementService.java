@@ -27,4 +27,8 @@ public class WorkArrangementService {
 	public Optional<WorkArrangement> getWorkArrangementById(Integer id){
 		return workArrangementRepository.findById(id);
 	}
+	
+	public WorkArrangement saveWorkArrangement(WorkArrangement workArrangement) {
+	    return workArrangementRepository.save(workArrangement);
+	}
 }

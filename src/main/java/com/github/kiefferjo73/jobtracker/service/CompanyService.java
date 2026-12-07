@@ -28,5 +28,7 @@ public class CompanyService {
 		return companyRepository.findById(id);
 	}
 	
-	
+	public Company saveCompany(Company company) {
+	    return companyRepository.save(company);
+	}
 }

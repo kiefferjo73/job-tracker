@@ -28,4 +28,8 @@ public class JobPositionService {
 		return jobPositionRepository.findById(id);
 	}
 	
+	public JobPosition saveJobPosition(JobPosition jobPosition) {
+	    return jobPositionRepository.save(jobPosition);
+	}
+	
 }

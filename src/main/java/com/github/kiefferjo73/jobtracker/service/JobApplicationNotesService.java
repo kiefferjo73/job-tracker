@@ -28,4 +28,7 @@ public class JobApplicationNotesService {
 		return jobApplicationNotesRepository.findById(id);
 	}
 	
+	public JobApplicationNotes saveJobApplicationNotes(JobApplicationNotes jobApplicationNotes) {
+	    return jobApplicationNotesRepository.save(jobApplicationNotes);
+	}
 }

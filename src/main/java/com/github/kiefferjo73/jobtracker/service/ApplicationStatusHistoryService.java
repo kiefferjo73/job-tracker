@@ -28,5 +28,8 @@ public class ApplicationStatusHistoryService {
 		return applicationStatusHistoryRepository.findById(id);
 	}
 	
+	public ApplicationStatusHistory saveApplicationStatusHistory(ApplicationStatusHistory applicationStatusHistory) {
+	    return applicationStatusHistoryRepository.save(applicationStatusHistory);
+	}
 	
 }
