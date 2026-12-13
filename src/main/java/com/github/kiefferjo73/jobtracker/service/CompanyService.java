@@ -31,4 +31,21 @@ public class CompanyService {
 	public Company saveCompany(Company company) {
 	    return companyRepository.save(company);
 	}
+	
+	public Optional<Company> updateCompany(Integer id, Company newCompany) {
+
+	    Optional<Company> company = companyRepository.findById(id);
+
+	    if (company.isEmpty()) {
+	        return company;
+	    }
+
+	    Company existingCompany = company.get();
+
+	    existingCompany.setName(newCompany.getName());
+	    existingCompany.setAddress(newCompany.getAddress());
+	    existingCompany.setPhone(newCompany.getPhone());
+
+	    return Optional.of(companyRepository.save(existingCompany));
+	}
 }

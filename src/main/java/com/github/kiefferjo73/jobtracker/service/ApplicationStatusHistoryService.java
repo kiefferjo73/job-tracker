@@ -32,4 +32,21 @@ public class ApplicationStatusHistoryService {
 	    return applicationStatusHistoryRepository.save(applicationStatusHistory);
 	}
 	
+//	public Optional<ApplicationStatusHistory> updateApplicationStatusHistory(Integer id, ApplicationStatusHistory newApplicationStatusHistory) {
+//
+//	    Optional<ApplicationStatusHistory> applicationStatusHistory = applicationStatusHistoryRepository.findById(id);
+//
+//	    if (applicationStatusHistory.isEmpty()) {
+//	        return applicationStatusHistory;
+//	    }
+//
+//	    ApplicationStatusHistory existingApplicationStatusHistory = applicationStatusHistory.get();
+//
+//	    existingApplicationStatusHistory.setJobApplication(newApplicationStatusHistory.getJobApplication());
+//	    existingApplicationStatusHistory.setApplicationStatus(newApplicationStatusHistory.getApplicationStatus());
+//	    existingApplicationStatusHistory.setStatusDate(newApplicationStatusHistory.getStatusDate());
+//
+//	    return Optional.of(applicationStatusHistoryRepository.save(existingApplicationStatusHistory));
+//	   
+//	}
 }

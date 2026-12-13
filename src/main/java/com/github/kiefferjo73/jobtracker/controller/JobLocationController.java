@@ -6,6 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -40,4 +41,11 @@ public class JobLocationController {
 	public JobLocation saveJobLocation(@RequestBody JobLocation jobLocation) {
 		return jobLocationService.saveJobLocation(jobLocation);
 	}
+	
+	@PutMapping("/{id}")
+	public ResponseEntity<JobLocation> updateJobLocation(@PathVariable Integer id, @RequestBody JobLocation jobLocation) {
+		return jobLocationService.updateJobLocation(id, jobLocation).map(ResponseEntity::ok)
+				.orElseGet(() -> ResponseEntity.notFound().build());
+	}
+	
 }

@@ -6,6 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -40,4 +41,11 @@ public class WorkArrangementController {
 	public WorkArrangement saveWorkArrangement	(@RequestBody WorkArrangement workArrangement) {
 		return workArrangementService.saveWorkArrangement(workArrangement);
 	}
+	
+	@PutMapping("/{id}")
+	public ResponseEntity<WorkArrangement> updateWorkArrangement(@PathVariable Integer id, @RequestBody WorkArrangement workArrangement) {
+		return workArrangementService.updateWorkArrangement(id, workArrangement).map(ResponseEntity::ok)
+				.orElseGet(() -> ResponseEntity.notFound().build());
+	}
+
 }

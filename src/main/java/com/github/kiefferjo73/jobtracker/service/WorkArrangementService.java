@@ -31,4 +31,24 @@ public class WorkArrangementService {
 	public WorkArrangement saveWorkArrangement(WorkArrangement workArrangement) {
 	    return workArrangementRepository.save(workArrangement);
 	}
+	
+	
+	
+	
+	public Optional<WorkArrangement> updateWorkArrangement(Integer id, WorkArrangement newWorkArrangement) {
+
+		Optional<WorkArrangement> workArrangement = workArrangementRepository.findById(id);
+
+		if (workArrangement.isEmpty()) {
+			return workArrangement;
+		}
+
+		WorkArrangement existingWorkArrangement = workArrangement.get();
+
+		existingWorkArrangement.setArrangement(newWorkArrangement.getArrangement());
+
+		return Optional.of(workArrangementRepository.save(existingWorkArrangement));
+	}
+	
+
 }

@@ -31,4 +31,21 @@ public class JobLocationService {
 	public JobLocation saveJobLocation(JobLocation jobLocation) {
 	    return jobLocationRepository.save(jobLocation);
 	}
+	
+	public Optional<JobLocation> updateJobLocation(Integer id, JobLocation newJobLocation) {
+
+	    Optional<JobLocation> jobLocation = jobLocationRepository.findById(id);
+
+	    if (jobLocation.isEmpty()) {
+	        return jobLocation;
+	    }
+
+	    JobLocation existingJobLocation = jobLocation.get();
+
+	    existingJobLocation.setCity(newJobLocation.getCity());
+	    existingJobLocation.setState(newJobLocation.getState());
+	    existingJobLocation.setCountry(newJobLocation.getCountry());
+
+	    return Optional.of(jobLocationRepository.save(existingJobLocation));
+	}
 }

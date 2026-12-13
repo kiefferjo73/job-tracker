@@ -31,4 +31,21 @@ public class ApplicationStatusService {
 	public ApplicationStatus saveApplicationStatus(ApplicationStatus applicationStatus) {
 	    return applicationStatusRepository.save(applicationStatus);
 	}
+	
+	public Optional<ApplicationStatus> updateApplicationStatus(Integer id, ApplicationStatus newApplicationStatus) {
+
+	    Optional<ApplicationStatus> applicationStatus = applicationStatusRepository.findById(id);
+
+	    if (applicationStatus.isEmpty()) {
+	        return applicationStatus;
+	    }
+
+	    ApplicationStatus existingApplicationStatus = applicationStatus.get();
+
+	    existingApplicationStatus.setStatus(newApplicationStatus.getStatus());
+
+	    return Optional.of(applicationStatusRepository.save(existingApplicationStatus));
+	   
+	}
 }
+

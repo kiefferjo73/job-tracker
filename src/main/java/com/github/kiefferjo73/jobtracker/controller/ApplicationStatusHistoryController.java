@@ -40,4 +40,5 @@ public class ApplicationStatusHistoryController {
 	public ApplicationStatusHistory saveApplicationStatusHistory(@RequestBody ApplicationStatusHistory applicationStatusHistory) {
 		return applicationStatusHistoryService.saveApplicationStatusHistory(applicationStatusHistory);
 	}
+	
 }

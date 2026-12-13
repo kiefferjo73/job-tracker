@@ -31,4 +31,22 @@ public class JobApplicationNotesService {
 	public JobApplicationNotes saveJobApplicationNotes(JobApplicationNotes jobApplicationNotes) {
 	    return jobApplicationNotesRepository.save(jobApplicationNotes);
 	}
+	
+//	public Optional<JobApplicationNotes> updateJobApplicationNotes(Integer id, JobApplicationNotes newJobApplicationNotes) {
+//
+//	    Optional<JobApplicationNotes> jobApplicationNotes = jobApplicationNotesRepository.findById(id);
+//
+//	    if (jobApplicationNotes.isEmpty()) {
+//	        return jobApplicationNotes;
+//	    }
+//
+//	    JobApplicationNotes existingJobApplicationNotes = jobApplicationNotes.get();
+//
+//	    existingJobApplicationNotes.setJobApplication(newJobApplicationNotes.getJobApplication());
+//	    existingJobApplicationNotes.setApplicationStatusHistory(newJobApplicationNotes.getApplicationStatusHistory());
+//	    existingJobApplicationNotes.setNoteDate(newJobApplicationNotes.getNoteDate());
+//	    existingJobApplicationNotes.setNote(newJobApplicationNotes.getNote());
+//
+//	    return Optional.of(jobApplicationNotesRepository.save(existingJobApplicationNotes));
+//	}
 }

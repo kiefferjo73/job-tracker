@@ -6,6 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -38,5 +39,11 @@ public class CompanyController {
 	@PostMapping
 	public Company saveCompany(@RequestBody Company company) {
 		return companyService.saveCompany(company);
+	}
+	
+	@PutMapping("/{id}")
+	public ResponseEntity<Company> updateCompany(@PathVariable Integer id, @RequestBody Company company) {
+		return companyService.updateCompany(id, company).map(ResponseEntity::ok)
+				.orElseGet(() -> ResponseEntity.notFound().build());
 	}
 }

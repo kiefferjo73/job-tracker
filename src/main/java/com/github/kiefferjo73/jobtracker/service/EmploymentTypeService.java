@@ -31,4 +31,19 @@ public class EmploymentTypeService {
 	public EmploymentType saveEmploymentType(EmploymentType employmentType) {
 	    return employmentTypeRepository.save(employmentType);
 	}
+	
+	public Optional<EmploymentType> updateEmploymentType(Integer id, EmploymentType newEmploymentType) {
+
+	    Optional<EmploymentType> employmentType = employmentTypeRepository.findById(id);
+
+	    if (employmentType.isEmpty()) {
+	        return employmentType;
+	    }
+
+	    EmploymentType existingEmploymentType = employmentType.get();
+
+	    existingEmploymentType.setType(newEmploymentType.getType());
+
+	    return Optional.of(employmentTypeRepository.save(existingEmploymentType));
+	}
 }

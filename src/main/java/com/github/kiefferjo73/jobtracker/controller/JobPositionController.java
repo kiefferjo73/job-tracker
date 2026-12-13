@@ -1,11 +1,13 @@
 package com.github.kiefferjo73.jobtracker.controller;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -40,4 +42,11 @@ public class JobPositionController {
 	public JobPosition saveJobPosition(@RequestBody JobPosition jobPosition) {
 		return jobPositionService.saveJobPosition(jobPosition);
 	}
+	
+	@PutMapping("/{id}")
+	public ResponseEntity<JobPosition> updateJobPosition(@PathVariable Integer id, @RequestBody JobPosition jobPosition) {
+		return jobPositionService.updateJobPosition(id, jobPosition).map(ResponseEntity::ok)
+				.orElseGet(() -> ResponseEntity.notFound().build());
+	}
+
 }

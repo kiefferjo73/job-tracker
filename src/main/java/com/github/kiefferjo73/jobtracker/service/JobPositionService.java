@@ -32,4 +32,19 @@ public class JobPositionService {
 	    return jobPositionRepository.save(jobPosition);
 	}
 	
+	public Optional<JobPosition> updateJobPosition(Integer id, JobPosition newJobPosition) {
+
+	    Optional<JobPosition> jobPosition = jobPositionRepository.findById(id);
+
+	    if (jobPosition.isEmpty()) {
+	        return jobPosition;
+	    }
+
+	    JobPosition existingJobPosition = jobPosition.get();
+
+	    existingJobPosition.setTitle(newJobPosition.getTitle());
+
+	    return Optional.of(jobPositionRepository.save(existingJobPosition));
+	}
+
 }

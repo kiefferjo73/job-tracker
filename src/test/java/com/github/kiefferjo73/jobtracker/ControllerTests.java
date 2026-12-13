@@ -2,11 +2,17 @@ package com.github.kiefferjo73.jobtracker;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.handler;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import java.util.stream.Stream;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -14,8 +20,13 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.transaction.annotation.Transactional;
 
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+
+//@formatter:off
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("local")
@@ -105,7 +116,7 @@ public class ControllerTests {
 		}).andExpect(status().isOk()).andExpect(jsonPath("$.id").isNumber())
 				.andExpect(jsonPath("$.jobApplication.id").value(1))
 				.andExpect(jsonPath("$.applicationStatus.id").value(1))
-				.andExpect(jsonPath("$.status_date").value("2026-12-06T15:38:00"));
+				.andExpect(jsonPath("$.statusDate").value("2026-12-06T15:38:00"));
 	}
 
 	@Test
@@ -258,6 +269,154 @@ public class ControllerTests {
 			System.out.println(result.getResponse().getContentAsString());
 		}).andExpect(status().isOk()).andExpect(jsonPath("$.id").isNumber())
 				.andExpect(jsonPath("$.arrangement").value("test arrangement"));
+	}
+
+	@Test
+	@Transactional
+	void testUpdateCompany() throws Exception {
+		MvcResult result = mockMvc.perform(post("/api/companies").contentType(MediaType.APPLICATION_JSON).content("""
+					{
+				    "name": "JUnit Test Company",
+				    "address": "Sanford, ME",
+				    "phone": "207-555-0100"
+				}
+				""")).andDo(r -> {
+			System.out.println("\nPOST /api/companies");
+			System.out.println(r.getResponse().getContentAsString());
+		}).andExpect(status().isOk()).andExpect(jsonPath("$.id").isNumber())
+				.andExpect(jsonPath("$.name").value("JUnit Test Company"))
+				.andExpect(jsonPath("$.address").value("Sanford, ME"))
+				.andExpect(jsonPath("$.phone").value("207-555-0100")).andReturn();
+
+		String response = result.getResponse().getContentAsString();
+
+		ObjectMapper mapper = new ObjectMapper();
+
+		JsonNode node = mapper.readTree(response);
+
+		int id = node.get("id").asInt();
+
+		String endpoint = "/api/companies/";
+
+		mockMvc.perform(put(endpoint + id).contentType(MediaType.APPLICATION_JSON).content("""
+					{
+				    "name": "JUnit Test Corporation",
+				    "address": "Rochester, NH",
+				    "phone": "603-555-0100"
+				}
+				""")).andDo(r -> {
+			System.out.println("\nPUT " + endpoint + id);
+			System.out.println(r.getResponse().getContentAsString());
+		}).andExpect(status().isOk()).andExpect(jsonPath("$.id").value(id))
+				.andExpect(jsonPath("$.name").value("JUnit Test Corporation"))
+				.andExpect(jsonPath("$.address").value("Rochester, NH"))
+				.andExpect(jsonPath("$.phone").value("603-555-0100"));
+
+		mockMvc.perform(get(endpoint + id)).andDo(result2 -> {
+			System.out.println("\n" + endpoint + id);
+			System.out.println(result2.getResponse().getContentAsString());
+		}).andExpect(status().isOk()).andExpect(jsonPath("$.id").value(id))
+				.andExpect(jsonPath("$.name").value("JUnit Test Corporation"))
+				.andExpect(jsonPath("$.address").value("Rochester, NH"))
+				.andExpect(jsonPath("$.phone").value("603-555-0100"));
+
+	}
+
+	private static Stream<Arguments> updateData() {
+		return Stream.of(
+			Arguments.of("/api/companies/", """
+				{
+						"name": "JUnit Test Company",
+				  		"address": "Sanford, ME",
+				  		"phone": "207-555-0100"
+				}
+				""",
+				"updateCompany"), 
+			Arguments.of("/api/application-statuses/", """
+				{
+						"status": "Second Interview Scheduled"
+				}
+				""",
+				"updateApplicationStatus"), 
+			Arguments.of("/api/employment-types/", """
+				{
+				    "type": "Temporary W2"
+				}
+				""",
+				"updateEmploymentType"), 
+			Arguments.of("/api/job-applications/", """
+				{
+					"company": {
+					"id": 1
+				},
+					"jobPosition": {
+					"id": 1
+				},
+					"jobLocation": {
+					"id": 1
+				},
+					"workArrangement": {
+					"id": 1
+				},
+					"employmentType": {
+					"id": 1
+				},
+					"resume": {
+					"id": 1
+				},
+				      "advertisedMinPay" : 100000,
+				      "advertisedMaxPay" : 100000,
+				      "advertisedDate" : "2026-12-06T15:38:00",
+				      "url" : "http://testjob.com",
+				      "description" : "test job"
+				}
+				""",
+				"updateJobApplication"),
+			Arguments.of("/api/job-locations/", """
+				{
+					"city": "Rochester",
+				    "state": "NH",
+				    "country": "USA"
+				}
+				""",
+				"updateJobLocation"), 
+			Arguments.of("/api/job-positions/", """
+				{
+					"title": "Janitor"
+				}
+				""",
+				"updateJobPosition"), 
+			Arguments.of("/api/resumes/", """
+				{
+					"name" : "test resume",
+				    "fileName" : "test_resume.txt",
+				    "fileContent": "SGVsbG8=",
+				    "createdDate" : "2026-12-06T15:38:00"
+				}
+				""",
+				"updateResume"), 
+			Arguments.of("/api/work-arrangements/", """
+				{
+					  "arrangement": "test arrangement"
+				}
+				""",
+				"updateWorkArrangement")
+			);
+	}
+
+	@ParameterizedTest
+	@MethodSource("updateData")
+	@Transactional
+	void parameterizedTestUpdateNotFound(String endpoint, String json, String methodName) throws Exception {
+
+		int id = 99999;
+
+		mockMvc.perform(put(endpoint + id).contentType(MediaType.APPLICATION_JSON).content(json)).andDo(result -> {
+			System.out.println("\nPUT " + endpoint + id);
+			System.out.println(result.getResponse().getContentAsString());
+		}).andExpect(status().isNotFound())
+				.andExpect(handler().methodName(methodName));
+
 	}
 
 }

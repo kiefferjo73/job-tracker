@@ -31,4 +31,29 @@ public class JobApplicationService {
 	public JobApplication saveJobApplication(JobApplication jobApplication) {
 	    return jobApplicationRepository.save(jobApplication);
 	}
+	
+	public Optional<JobApplication> updateJobApplication(Integer id, JobApplication newJobApplication) {
+
+	    Optional<JobApplication> jobApplication = jobApplicationRepository.findById(id);
+
+	    if (jobApplication.isEmpty()) {
+	        return jobApplication;
+	    }
+
+	    JobApplication existingJobApplication = jobApplication.get();
+
+	    existingJobApplication.setCompany(newJobApplication.getCompany());
+	    existingJobApplication.setJobPosition(newJobApplication.getJobPosition());
+	    existingJobApplication.setJobLocation(newJobApplication.getJobLocation());
+	    existingJobApplication.setWorkArrangement(newJobApplication.getWorkArrangement());
+	    existingJobApplication.setEmploymentType(newJobApplication.getEmploymentType());
+	    existingJobApplication.setResume(newJobApplication.getResume());
+	    existingJobApplication.setAdvertisedMinPay(newJobApplication.getAdvertisedMinPay());
+	    existingJobApplication.setAdvertisedMaxPay(newJobApplication.getAdvertisedMaxPay());
+	    existingJobApplication.setAdvertisedDate(newJobApplication.getAdvertisedDate());
+	    existingJobApplication.setUrl(newJobApplication.getUrl());
+	    existingJobApplication.setDescription(newJobApplication.getDescription());
+
+	    return Optional.of(jobApplicationRepository.save(existingJobApplication));
+	}
 }
